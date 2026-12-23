@@ -76,7 +76,7 @@ if [ "$EVENT" = "Stop" ]; then
     REPO=$(git -C "$START" rev-parse --show-toplevel 2>/dev/null) || exit 0
     STATE_FILE="$(dirname "$CTX")/state/last-auto-update"
     NOW=$(date +%s)
-    HEAD_NOW=$(git -C "$REPO" rev-parse HEAD 2>/dev/null || echo none)
+    HEAD_NOW=$(git -C "$REPO" rev-parse -q --verify HEAD 2>/dev/null || echo none)
     TREE_NOW=$({ git -C "$REPO" status --porcelain; git -C "$REPO" diff HEAD --shortstat; } 2>/dev/null | sha1sum | cut -c1-12)
     LAST=0 HEAD_LAST="" TREE_LAST=""
     [ -f "$STATE_FILE" ] && read -r LAST HEAD_LAST TREE_LAST < "$STATE_FILE"
